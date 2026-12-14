@@ -2,6 +2,7 @@ Please always provide the [GitHub issue(s)](../issues) your PR is for, as well a
 
 Fix #<gh-issue-id>
 
-Test URLs:
-- Before: https://main--aem_eds_1--souvik987.aem.live/
-- After: https://<branch>--aem_eds_1--souvik987.aem.live/
+URL for testing:
+
+- Before: https://main--aem-eds-1--souvik987.aem.page/
+- After: https://<branch>--aem-eds-1--souvik987.aem.page/

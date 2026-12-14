@@ -1,12 +1,24 @@
-.hlx/*
-coverage/*
-logs/*
-node_modules/*
+# Local dependencies
+node_modules/
 
-helix-importer-ui
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Logs and coverage
+logs/
+coverage/
+*.log
+
+# Editor and OS files
 .DS_Store
+.idea/
+.vscode/
 *.bak
-.idea
+
+# AEM local/cache files
+.hlx/
 
 # Ensure these files are tracked
 !CLAUDE.md
