@@ -1,0 +1,14 @@
+.quote {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.quote.large blockquote {
+  font-size: var(--heading-font-size-xl);
+}
+
+.quote cite {
+  display: block;
+  margin-top: 8px;
+  color: var(--text-color);
+}
