@@ -1,0 +1,40 @@
+.gear-cards > ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+}
+
+.gear-cards > ul > li {
+    border: 1px solid #dadada;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: var(--background-color);
+}
+
+.gear-cards.dark > ul > li {
+    background-color: #1b1b1b;
+    border-color: #3a3a3a;
+    color: #fff;
+}
+
+.gear-cards .gear-cards-image img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.gear-cards .gear-cards-body {
+    padding: 16px;
+}
+
+.gear-cards .gear-cards-body h3 {
+    margin: 0 0 8px;
+}
+
+.gear-cards .gear-cards-body p {
+    margin: 0;
+}
