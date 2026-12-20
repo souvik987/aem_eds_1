@@ -84,10 +84,6 @@ body.appear {
   display: block;
 }
 
-body.catalog .gear-cards > ul {
-  gap: 40px;
-}
-
 header {
   height: var(--nav-height);
 }
@@ -131,6 +127,10 @@ pre,
 blockquote {
   margin-top: 0.8em;
   margin-bottom: 0.25em;
+}
+
+body.catalog .gear-cards > ul {
+  gap: 40px;
 }
 
 code,
