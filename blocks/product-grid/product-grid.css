@@ -1,3 +1,7 @@
+.product-grid {
+  min-height: 600px;
+}
+
 .product-grid > ul {
     list-style: none;
     margin: 0;
