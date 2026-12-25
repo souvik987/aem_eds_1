@@ -1,4 +1,5 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
+import fetchPlaceholders from '../../scripts/placeholders.js';
 
 const priceFormat = new Intl.NumberFormat('en-IN', {
   style: 'currency',
@@ -43,8 +44,8 @@ function buildCard(product) {
   return li;
 }
 
-function buildFilters(products, ul) {
-  const categories = ['All', ...new Set(products.map((p) => p.category))];
+function buildFilters(products, ul, allLabel) {
+  const categories = [allLabel, ...new Set(products.map((p) => p.category))];
   const bar = document.createElement('div');
   bar.className = 'product-grid-filters';
 
@@ -54,7 +55,7 @@ function buildFilters(products, ul) {
     button.textContent = category;
     button.addEventListener('click', () => {
       ul.querySelectorAll('li').forEach((li) => {
-        li.hidden = category !== 'All' && li.dataset.category !== category;
+        li.hidden = category !== allLabel && li.dataset.category !== category;
       });
     });
     bar.append(button);
@@ -64,6 +65,7 @@ function buildFilters(products, ul) {
 }
 
 export default async function decorate(block) {
+  const placeholders = await fetchPlaceholders();
   const link = block.querySelector('a');
   const path = link ? new URL(link.href).pathname : block.textContent.trim();
 
@@ -73,7 +75,7 @@ export default async function decorate(block) {
     if (!products.length) {
       const message = document.createElement('p');
       message.className = 'product-grid-empty';
-      message.textContent = 'No products found.';
+      message.textContent = placeholders.noProducts || 'No products found.';
       block.replaceChildren(message);
       return;
     }
@@ -83,7 +85,7 @@ export default async function decorate(block) {
     sorted.forEach((product) => ul.append(buildCard(product)));
 
     // Exercise 2: filter buttons above the list
-    block.replaceChildren(buildFilters(sorted, ul), ul);
+    block.replaceChildren(buildFilters(sorted, ul, placeholders.allCategories || 'All'), ul);
   } catch (e) {
     // eslint-disable-next-line no-console
     console.error(e);

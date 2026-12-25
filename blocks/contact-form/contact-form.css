@@ -1,0 +1,31 @@
+.contact-form form {
+    display: grid;
+    gap: 16px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.contact-form .contact-form-field {
+    display: grid;
+    gap: 4px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 8px 12px;
+    font: inherit;
+}
+
+.contact-form [aria-invalid="true"] {
+    border-color: #b00020;
+}
+
+.contact-form .contact-form-error {
+    margin: 0;
+    color: #b00020;
+    font-size: 0.875rem;
+}
+
+.contact-form .contact-form-status {
+    text-align: center;
+}
